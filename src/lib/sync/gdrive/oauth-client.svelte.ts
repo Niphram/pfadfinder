@@ -48,7 +48,7 @@ export class OAuthClient {
 		sessionStorage.setItem(PKCE_STORAGE_KEY, verifier);
 
 		const params = new URLSearchParams({
-			client_id: GOOGLE_OAUTH_CLIENT_ID,
+			client_id: GOOGLE_OAUTH_CLIENT_ID!,
 			redirect_uri: REDIRECT_URI,
 			response_type: 'code',
 			scope: 'https://www.googleapis.com/auth/drive.file',
@@ -94,8 +94,8 @@ export class OAuthClient {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
 				body: new URLSearchParams({
-					client_id: GOOGLE_OAUTH_CLIENT_ID,
-					client_secret: GOOGLE_OAUTH_CLIENT_SECRET,
+					client_id: GOOGLE_OAUTH_CLIENT_ID!,
+					client_secret: GOOGLE_OAUTH_CLIENT_SECRET!,
 					code,
 					redirect_uri: REDIRECT_URI,
 					grant_type: 'authorization_code',
@@ -162,8 +162,8 @@ export class OAuthClient {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
 				body: new URLSearchParams({
-					client_id: GOOGLE_OAUTH_CLIENT_ID,
-					client_secret: GOOGLE_OAUTH_CLIENT_SECRET,
+					client_id: GOOGLE_OAUTH_CLIENT_ID!,
+					client_secret: GOOGLE_OAUTH_CLIENT_SECRET!,
 					refresh_token: refreshToken,
 					grant_type: 'refresh_token',
 					scope: 'https://www.googleapis.com/auth/drive.file',
