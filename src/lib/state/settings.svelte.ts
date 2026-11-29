@@ -39,19 +39,13 @@ export async function loadSettings() {
 	const settings = new Settings();
 	settings[DESERIALIZE_SYMBOL](settingsObj);
 
-	return charProxy(settings);
-}
-
-export function initSettingsContext(settings: SerdeProxy<Settings>) {
-	const db = IDBStorage.init();
-
 	const settingsCallback = awaited_throttle_re(
 		async (key: string, value: string | number | boolean | Date) => {
 			await db.updateSetting(key, value);
 		},
 	);
 
-	const settingsProxy = new Proxy(settings, {
+	const settingsProxy = new Proxy(charProxy(settings), {
 		set(target, p, newValue, receiver) {
 			const res = Reflect.set(target, p, newValue, receiver);
 
@@ -61,5 +55,9 @@ export function initSettingsContext(settings: SerdeProxy<Settings>) {
 		},
 	});
 
-	setSettings(settingsProxy);
+	return settingsProxy;
+}
+
+export function initSettingsContext(settings: SerdeProxy<Settings>) {
+	setSettings(settings);
 }
