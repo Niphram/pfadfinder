@@ -38,6 +38,8 @@ jobs:
       - name: build
         env:
           BASE_PATH: '${{ steps.pages.outputs.base_path }}'
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
         run: vp build
 
       - name: Upload Artifacts

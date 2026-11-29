@@ -2,12 +2,15 @@
 	import '../app.css';
 	import './transition.css';
 
+	import { untrack } from 'svelte';
+
 	import type { LayoutProps } from './$types';
 
 	import { onNavigate } from '$app/navigation';
 	import { navigating } from '$app/state';
 
-	import { initSettings } from '#lib/state/settings.svelte.ts';
+	import { initSettingsContext } from '#lib/state/settings.svelte.ts';
+	import { initGDriveContext } from '#lib/sync/gdrive/index.ts';
 
 	import DialogProvider from '#lib/components/dialog-provider.svelte';
 	import BrokenScreen from '#lib/components/fun/broken-screen.svelte';
@@ -29,9 +32,10 @@
 		});
 	});
 
-	let { children }: LayoutProps = $props();
+	let { children, data }: LayoutProps = $props();
 
-	await initSettings();
+	initSettingsContext(untrack(() => data.settings));
+	initGDriveContext(untrack(() => data.gdrive));
 </script>
 
 <PageLoader loading={navigating.complete !== null} />

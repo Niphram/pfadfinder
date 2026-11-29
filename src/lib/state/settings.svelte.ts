@@ -1,7 +1,5 @@
 import { createContext } from 'svelte';
 
-import { browser } from '$app/env';
-
 import { awaited_throttle_re } from '#lib/utils/throttle.ts';
 
 import type { SerdeProxy } from '../serde';
@@ -20,44 +18,48 @@ export class Settings extends ClassSerializer {
 	readonly lastAcknowledgedVersion = string(undefined, { optional: true });
 
 	readonly lastAcknowledgedChangelog = string(undefined, { optional: true });
+
+	readonly gdriveEnabled = boolean(false);
+
+	readonly gdriveRefreshToken = string(undefined, { optional: true });
 }
 
 const [useSettings, setSettings] = createContext<SerdeProxy<Settings>>();
 export { useSettings };
 
-export function initSettings() {
-	const state = $state(new Settings());
+export async function loadSettings() {
+	const db = IDBStorage.init();
+	const values = await db.getSettings();
 
-	let loadPromise: Promise<void> | undefined;
-	if (browser) {
-		const db = IDBStorage.init();
-		loadPromise = db.getSettings().then((values) => {
-			const settingsObj = values.reduce<Record<string, unknown>>(
-				(acc, cur) => ((acc[cur.key] = cur.value), acc),
-				{},
-			);
+	const settingsObj = values.reduce<Record<string, unknown>>(
+		(acc, cur) => ((acc[cur.key] = cur.value), acc),
+		{},
+	);
 
-			state[DESERIALIZE_SYMBOL](settingsObj);
-		});
-	}
+	const settings = new Settings();
+	settings[DESERIALIZE_SYMBOL](settingsObj);
+
+	return charProxy(settings);
+}
+
+export function initSettingsContext(settings: SerdeProxy<Settings>) {
+	const db = IDBStorage.init();
 
 	const settingsCallback = awaited_throttle_re(
 		async (key: string, value: string | number | boolean | Date) => {
-			await IDBStorage.init().updateSetting(key, value);
+			await db.updateSetting(key, value);
 		},
 	);
 
-	setSettings(
-		new Proxy(charProxy(state), {
-			set(target, p, newValue, receiver) {
-				const res = Reflect.set(target, p, newValue, receiver);
+	const settingsProxy = new Proxy(settings, {
+		set(target, p, newValue, receiver) {
+			const res = Reflect.set(target, p, newValue, receiver);
 
-				if (res) settingsCallback(p as string, newValue);
+			if (res) settingsCallback(p as string, newValue);
 
-				return res;
-			},
-		}),
-	);
+			return res;
+		},
+	});
 
-	return loadPromise;
+	setSettings(settingsProxy);
 }

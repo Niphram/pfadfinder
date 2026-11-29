@@ -12,10 +12,12 @@ export type ErrResult<E> = {
 
 export type Result<T, E> = OkResult<T> | ErrResult<E>;
 
-export function Ok<T, E>(value: T): Result<T, E> {
+export function Ok<E>(): Result<void, E>;
+export function Ok<T, E>(value: T): Result<T, E>;
+export function Ok<T, E>(value?: T): Result<T, E> {
 	return {
 		ok: true,
-		value,
+		value: value!,
 	};
 }
 

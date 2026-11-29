@@ -74,6 +74,23 @@
 			</cite>
 		</blockquote>
 
+		{@render heading('h2', 'google-auth', 'Google Auth')}
+
+		<p>
+			If you have enabled the (currently experimental) Google Drive integration,
+			this website will communicate with Google servers to do the following:
+		</p>
+
+		<ul>
+			<li>Login using Google Authentication services</li>
+			<li>Read and write data using Google Drive</li>
+		</ul>
+
+		<p>
+			Communication is limited to a minimum, if you have not enabled the feature
+			no requests will be sent.
+		</p>
+
 		{@render heading('h2', 'local-storage', 'Local Storage')}
 
 		<p>

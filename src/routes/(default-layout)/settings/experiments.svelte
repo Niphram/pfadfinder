@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { useSettings } from '#lib/state/settings.svelte.ts';
+	import { useGDrive } from '#lib/sync/gdrive/index.ts';
 
 	import Button from '#lib/atoms/button.svelte';
 	import Divider from '#lib/atoms/divider.svelte';
@@ -7,6 +8,13 @@
 	import Toggle from '#lib/components/input/toggle.svelte';
 
 	const settings = useSettings();
+	const gdrive = useGDrive();
+
+	$effect(() => {
+		if (!gdrive.enabled) {
+			gdrive.clearSession();
+		}
+	});
 </script>
 
 <div>
@@ -24,9 +32,56 @@
 		/>
 
 		{#if settings.experimentalFeaturesEnabled}
-			<Button onclick={() => (settings.lastAcknowledgedVersion = '0')}>
+			<Button
+				class="max-w-max"
+				onclick={() => (settings.lastAcknowledgedVersion = '0')}
+			>
 				Test update notification
 			</Button>
+
+			{#if gdrive.configured}
+				<Toggle
+					name="gdriveEnabled"
+					label="Enable Google Drive integration"
+					bind:checked={settings.gdriveEnabled}
+				/>
+
+				{#if settings.gdriveEnabled}
+					<p>
+						This feature is currently in development and only works for google
+						account that are invited.
+					</p>
+
+					<button
+						class="btn max-w-max border-[#e5e5e5] bg-white text-black"
+						onclick={() => gdrive.login()}
+					>
+						<svg
+							aria-label="Google logo"
+							width="16"
+							height="16"
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 512 512"
+							><g
+								><path d="m0 0H512V512H0" fill="#fff"></path><path
+									fill="#34a853"
+									d="M153 292c30 82 118 95 171 60h62v48A192 192 0 0190 341"
+								></path><path
+									fill="#4285f4"
+									d="m386 400a140 175 0 0053-179H260v74h102q-7 37-38 57"
+								></path><path
+									fill="#fbbc02"
+									d="m90 341a208 200 0 010-171l63 49q-12 37 0 73"
+								></path><path
+									fill="#ea4335"
+									d="m153 219c22-69 116-109 179-50l55-54c-78-75-230-72-297 55"
+								></path></g
+							></svg
+						>
+						Login with Google
+					</button>
+				{/if}
+			{/if}
 		{/if}
 	</div>
 </div>

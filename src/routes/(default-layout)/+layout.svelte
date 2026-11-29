@@ -2,9 +2,15 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 
+	import { useGDrive } from '#lib/sync/gdrive/index.ts';
+
+	import Alert from '#lib/atoms/alert.svelte';
+
 	let { children } = $props();
 
 	const isHome = $derived(page.route.id === '/(default-layout)');
+
+	const gdrive = useGDrive();
 </script>
 
 <div class="flex min-h-dvh flex-col items-stretch gap-4">
@@ -45,6 +51,24 @@
 							&lt;
 							<a class="link" href={resolve('')}>Back to home</a>
 						</p>
+					{/if}
+
+					{#if gdrive.configured && gdrive.enabled && gdrive.state !== 'AUTHENTICATED'}
+						<div class="mx-auto mb-4 max-w-3xl">
+							<Alert level="warning">
+								Google Drive feature is enabled but is currently not
+								authenticated (you might have been logged out).
+
+								{#snippet actionChildren()}
+									<button
+										class="btn btn-primary btn-sm"
+										onclick={() => gdrive.login()}
+									>
+										Login
+									</button>
+								{/snippet}
+							</Alert>
+						</div>
 					{/if}
 
 					{@render children()}

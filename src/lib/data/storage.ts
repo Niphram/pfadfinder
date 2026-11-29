@@ -1,18 +1,14 @@
 import { writable } from 'svelte/store';
 
-import { browser } from '$app/env';
-
 export const persisted = writable(false);
 export const loaded = writable(false);
 
-if (browser) {
-	if ('storage' in navigator) {
-		navigator.storage
-			.persist()
-			.then((p) => persisted.set(p))
-			.catch(console.error)
-			.finally(() => loaded.set(true));
-	} else {
-		loaded.set(true);
-	}
+if ('storage' in navigator) {
+	navigator.storage
+		.persist()
+		.then((p) => persisted.set(p))
+		.catch(console.error)
+		.finally(() => loaded.set(true));
+} else {
+	loaded.set(true);
 }
