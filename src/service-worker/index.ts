@@ -7,14 +7,17 @@ import { self } from '$app/service-worker';
 const CACHE = `cache-${version}`;
 const PROTECTED_CACHES: Set<string> = new Set();
 
+const FALLBACK_PAGE = resolve('404' as any);
+
 // All assets, with duplicates removed
 // append version for cache-busting, so a serviceworker update will never pick up old files
 const ASSETS = [
 	...new Set(
 		immutable
 			.concat(prerendered, assets)
-			.map((e) => resolve(e.path) + `?v=${version}`),
+			.map((e) => resolve(e.path as any) + `?v=${version}`),
 	),
+	FALLBACK_PAGE, // also append the fallback page as defined in vite.config.ts
 ];
 
 function log(tag: string, message: string) {
@@ -68,7 +71,7 @@ self.addEventListener('fetch', (event) => {
 
 		// `build`/`files` can always be served from the cache
 		if (ASSETS.includes(url.pathname)) {
-			const response = await cache.match(url.pathname);
+			const response = await cache.match(url.pathname, { ignoreSearch: true });
 
 			if (response) {
 				return response;
@@ -77,7 +80,7 @@ self.addEventListener('fetch', (event) => {
 
 		// try to return the index for navigation-requests (single page app)
 		if (event.request.mode === 'navigate') {
-			const response = await cache.match('');
+			const response = await cache.match('404', { ignoreSearch: true });
 
 			if (response) {
 				return response;
