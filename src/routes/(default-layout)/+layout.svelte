@@ -53,6 +53,23 @@
 						</p>
 					{/if}
 
+					<div class="mx-auto mb-4 max-w-max">
+						<Alert level="warning">
+							Pfadfinder is moving! Find out more:
+
+							{#snippet actionChildren()}
+								<a
+									class="btn btn-primary btn-sm"
+									href={resolve('/(default-layout)/changelog/[version]', {
+										version: '2027-01-01 - New Year, New Name',
+									})}
+								>
+									Update News
+								</a>
+							{/snippet}
+						</Alert>
+					</div>
+
 					{#if gdrive.configured && gdrive.enabled && gdrive.state !== 'AUTHENTICATED'}
 						<div class="mx-auto mb-4 max-w-3xl">
 							<Alert level="warning">
