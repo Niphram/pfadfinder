@@ -1,3 +1,6 @@
+> [!WARNING]
+> This repository is obsolete, all new development will happen over at [https://github.com/Niphram/Mummenschanz](https://github.com/Niphram/Mummenschanz).
+
 # Pfadfinder
 
 [![Test and Deploy](https://github.com/Niphram/pfadfinder/actions/workflows/deploy.yml/badge.svg)](https://github.com/Niphram/pfadfinder/actions/workflows/deploy.yml)
