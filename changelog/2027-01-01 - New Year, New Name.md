@@ -6,24 +6,24 @@ You can find it over at [https://mummenschanz.niphram.dev/](https://mummenschanz
 
 ## Why move it to another domain?
 
-A lot of things in the web-development world depend on the "origin" of the site. On github pages, all your projects live under the same subdomain (niphram.github.io) so seperation of sites is way harder
+A lot of things in the web-development world depend on the "origin" of the site. On GitHub pages, all your projects live under the same subdomain (niphram.github.io) so separation of sites is way harder.
 
-## Whats "Mummenschanz"?
+## What's "Mummenschanz"?
 
-Old german word. Meaning loosely translated from wikipedia:
+Old German word. Meaning loosely translated from Wikipedia:
 
 > Mummenschanz was originally the name of a dice game that played a role in masked parades and has come to mean 'masquerade' or 'masked play' since the 16th century.
 
 [https://de.wikipedia.org/wiki/Mummenschanz](https://de.wikipedia.org/wiki/Mummenschanz)
 
-Though it was fitting, and as a web-developer I'm contratually obligated to name my projects after random german words.
+I thought it was fitting, and as a web-developer I'm contractually obligated to name my projects after random German words.
 
 ## How do I move over my characters?
 
 You can export characters from the old version (long-press/right-click a character on the main screen and choose export).
-Then just import those characters in the new app.
+Then just import those characters into the new app.
 
-Alternatively: Use the new (experimental) Google Drive sync. But I'd feel better if you export your characters manually, in case anything goes wrong
+Alternatively: Use the new (experimental) Google Drive sync. But I'd feel better if you exported your characters manually, in case anything goes wrong.
 
 ## What will happen to the old version?
 
