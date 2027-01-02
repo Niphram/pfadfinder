@@ -1,10 +1,7 @@
 import { nanoid } from 'nanoid';
 import * as v from 'valibot';
 
-import {
-	GOOGLE_OAUTH_CLIENT_ID,
-	GOOGLE_OAUTH_CLIENT_SECRET,
-} from '$app/env/public';
+import { GOOGLE_OAUTH_CLIENT_ID } from '$app/env/public';
 
 import { SERIALIZE_SYMBOL } from '#lib/serde/interfaces.ts';
 import type { SerdeProxy } from '#lib/serde/proxy.ts';
@@ -24,7 +21,7 @@ export class GDriveApi {
 	}
 
 	get configured() {
-		return !!(GOOGLE_OAUTH_CLIENT_ID && GOOGLE_OAUTH_CLIENT_SECRET);
+		return !!GOOGLE_OAUTH_CLIENT_ID;
 	}
 
 	get enabled() {

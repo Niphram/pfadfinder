@@ -1,9 +1,6 @@
 import * as v from 'valibot';
 
-import {
-	GOOGLE_OAUTH_CLIENT_ID,
-	GOOGLE_OAUTH_CLIENT_SECRET,
-} from '$app/env/public';
+import { GOOGLE_OAUTH_CLIENT_ID } from '$app/env/public';
 import { resolve } from '$app/paths';
 
 import { Err, Ok, type Result } from '#lib/utils/result.ts';
@@ -60,7 +57,7 @@ export class OAuthClient {
 			state,
 		});
 
-		window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?${params}`;
+		window.location.href = `https://auth.niphram.dev/authorize?${params}`;
 	}
 
 	public async logout() {
@@ -109,12 +106,11 @@ export class OAuthClient {
 		}
 
 		try {
-			const response = await this.fetch('https://oauth2.googleapis.com/token', {
+			const response = await this.fetch('https://auth.niphram.dev/token', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
 				body: new URLSearchParams({
 					client_id: GOOGLE_OAUTH_CLIENT_ID!,
-					client_secret: GOOGLE_OAUTH_CLIENT_SECRET!,
 					code,
 					redirect_uri: `${window.location.origin}${resolve('/(default-layout)/auth/google')}`,
 					grant_type: 'authorization_code',
@@ -177,12 +173,11 @@ export class OAuthClient {
 		console.info('Refreshing google auth tokens');
 
 		try {
-			const response = await this.fetch('https://oauth2.googleapis.com/token', {
+			const response = await this.fetch('https://auth.niphram.dev/token', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
 				body: new URLSearchParams({
 					client_id: GOOGLE_OAUTH_CLIENT_ID!,
-					client_secret: GOOGLE_OAUTH_CLIENT_SECRET!,
 					refresh_token: refreshToken,
 					grant_type: 'refresh_token',
 					scope: 'https://www.googleapis.com/auth/drive.appdata',
